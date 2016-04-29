@@ -15,7 +15,7 @@ Every rule consists of three parts:
 Preconditions specify what must be fulfilled to fire the rule. They check the current Information State to verify whether the specified preconditions hold.  
 
 The most simple precondition available is a simple comparison of two values. Usually, one of these variables is a variable from the Information State (referenced using a `$`-sign).  
-This line of code verifies whether the variable 'name' has the value 'value'.  
+This line of code verifies whether the variable `name` has the value `value`.  
 ``` xml 
 <compare value1="$name" value2="value" />
 ```
@@ -40,7 +40,7 @@ When using numbers, it is also possible to use arithmetic operations, namely `+`
 ```
 
 **Value comparison**  
-Of course, only checking if two values are equal is not very flexible. To make more kinds of comparisons, use the 'operator' attribute. An example:  
+Of course, only checking if two values are equal is not very flexible. To make more kinds of comparisons, use the `operator` attribute. An example:  
 
 ``` xml
 <compare value1="$name" operator="smaller_than" value2="value" />
@@ -111,7 +111,7 @@ The most simple effect is changing or adding a new variable in the Information S
 ```
 
 Of course, arithmetic operations can be used in the value-field too, just as references to other variables.
-To delete a variable from the Information State, instead of using 'update', use 'remove', and specify the name of the variable to remove from the IS  
+To delete a variable from the Information State, instead of using `update`, use `remove`, and specify the name of the variable to remove from the IS  
 ``` xml 
 <remove name=“$name”/>
 ```
@@ -151,7 +151,7 @@ An example:
 ```
 
 ###Optional effects and behaviours
-To make it possible to have different results in the same template, it is possible to add probabilistic effects and behaviours by creating a 'optional' element. An optional-element contains option-elements, and each option-element has a certain chance of being chosen. Of each optional-element, exactly 1 option-element will be selected and executed (based on the specified probabilities).  
+To make it possible to have different results in the same template, it is possible to add probabilistic effects and behaviours by creating a `optional` element. An optional-element contains option-elements, and each option-element has a certain chance of being chosen. Of each optional-element, exactly 1 option-element will be selected and executed (based on the specified probabilities).  
 An example:  
 ``` xml
 <optional>
@@ -168,9 +168,9 @@ An example:
 </optional>
 ```
 
-In this example, there is a 50% chance that the IS-variable 'target_character' is set to Poppy, and 50% that it is set to Spike. By creating multiple optional-elements it is possible to create multiple probabilistic events. By creating an empty option-element it is possible to have a 'do nothing'-option.
+In this example, there is a 50% chance that the IS-variable `target_character` is set to Poppy, and 50% that it is set to Spike. By creating multiple optional-elements it is possible to create multiple probabilistic events. By creating an empty option-element it is possible to have a `do nothing`-option.
 
-To differentiate between Effects and Behaviours inside an Optional-element, every element inside an Option starts with 'c_' (c as in __**c**__hoice).  
+To differentiate between Effects and Behaviours inside an Optional-element, every element inside an Option starts with `c_` (c as in **c**hoice).  
 
 ## An example script
 This is an example of how a complete template could look like. The Template-element has 2 attributes, an obligatory ID (which has to be unique for the template), and an optional Name (in which you can write down a readable name of the template.  
