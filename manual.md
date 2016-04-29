@@ -47,7 +47,7 @@ Of course, only checking if two values are equal is not very flexible. To make m
 ```
 
 The following operators are possible:
-* `equals` – checks if the name and the value are equal (the same as specifying no operator)”
+* `equals` – checks if the name and the value are equal (the same as specifying no operator)
 * `not_equals` – checks if the name and the value are not equal (also returns FALSE when the two types are not equals)
 * `greater_than` – checks if the name is greater than the value (only works for Integer and Doubles)
 * `greater_equals` – checks if the name is greater or equal to the value (only works for Integer and Doubles)
@@ -68,14 +68,14 @@ The two last operators stated check if a list contains a certain value or not. T
 The elements in a list can be checked in a following manner:  
 
 ``` xml
-<compare value1=“$listname._first” value2=“value” />
-<compare value1=“$listname._last” value2=“value” />
-<compare value1=“$listname” operator=“contains” value2=“value” />
+<compare value1="$listname._first" value2="value" />
+<compare value1="$listname._last" value2="value" />
+<compare value1="$listname" operator="contains" value2="value" />
 ```
 
 Of course, these data-types can be nested as well, to create, for example, the following statement (in which `list1` contains records, and each record contains a `list` named `list2`):
 ``` xml
-<compare value1=“$list1._first.list2._last” value2=“value” />
+<compare value1="$list1._first.list2._last" value2="value" />
 ```
 
 **Indicators**  
@@ -86,10 +86,10 @@ The proof is coded as a number (Integer or Double), and this proof-value is give
 As an example, in the next fragment an indicator is specified which tries to find proof for an angry user (eyebrows down, high energy in the speech, and very important, a high detected arousal):
 
 ``` xml
-<indicator startvalue=“1” operator=“greater_equals” endvalue=“2”>
-   <icompare value1=“$eyebrows” value2=“down” modifier=“+1” />
-   <icompare value1=“$speechenergy” operator=“greater_than” value2=“0.7” modifier=“+1” />
-   <icompare value1=“$arousal” operator=“greater_equals” value2=“0.6” modifier=“+2” />
+<indicator startvalue="1" operator="greater_equals" endvalue="2">
+   <icompare value1="$eyebrows" value2="down" modifier="+1" />
+   <icompare value1="$speechenergy" operator="greater_than" value2="0.7" modifier="+1" />
+   <icompare value1="$arousal" operator="greater_equals" value2="0.6" modifier="+2" />
 </indicator>
 ```
 
@@ -107,34 +107,34 @@ Effects update and change the information state when the rule is fired. This can
 **Adding, removing, changing atomic variables**  
 The most simple effect is changing or adding a new variable in the Information State, by specifying the name and the new value:
 ``` xml
-<update name=“$name” value=“value” />
+<update name="$name" value="value" />
 ```
 
 Of course, arithmetic operations can be used in the value-field too, just as references to other variables.
 To delete a variable from the Information State, instead of using `update`, use `remove`, and specify the name of the variable to remove from the IS  
 ``` xml 
-<remove name=“$name”/>
+<remove name="$name"/>
 ```
 
 **Data types**  
 A value in a record is removed, added or updated in exactly the same way as an atomic variable:
 ``` xml
-<update name=“record.name” value=“value” />
+<update name="record.name" value="value" />
 ```
 
 In a list, there are four options. It is possible to add a new value to the front of the list and to the end of the list, and it is possible to change or remove the first or the last value of the list:  
 ``` xml
-<update name=“list._addlast” value=“value” />
-<update name=“list._addfirst” value=“value” />
-<update name=“list._last” value=“value” />
-<update name=“list._first” value=“value” />
+<update name="list._addlast" value="value" />
+<update name="list._addfirst" value="value" />
+<update name="list._last" value="value" />
+<update name="list._first" value="value" />
 ```
 
 **Functions**  
 To make the templates even more powerful, it is possible to implement custom functions (written in Java). These functions can do anything you want, and can then be called in the templates. When doing this, the name of the function plus any arguments should be specified. An example:  
 ``` xml
-<function name=“functionname”>
-  <argument value=“argument 1” />
+<function name="functionname">
+  <argument value="argument 1" />
 </function>
 ```
 
@@ -145,8 +145,8 @@ Inside the behaviour block arguments can be specified, which are send to the sta
 
 An example:
 ``` xml 
-<behaviour class=“poppy.behaviour” quality=“0.6”>
-   <argument name=“name” value=“value” />
+<behaviour class="poppy.behaviour" quality="0.6">
+   <argument name="name" value="value" />
 </behaviour>
 ```
 
@@ -155,49 +155,49 @@ To make it possible to have different results in the same template, it is possib
 An example:  
 ``` xml
 <optional>
-   <option probability=“0.5”>
+   <option probability="0.5">
       <c_effects>
-         <c_update name=“target_character” value=“Poppy” />
+         <c_update name="target_character" value="Poppy" />
       </c_effects>
    </option>
-   <option probability=“0.5”>
+   <option probability="0.5">
       <c_effects>
-         <c_update name=“target_character” value=“Spike” />
+         <c_update name="target_character" value="Spike" />
       </c_effects>
    </option>
 </optional>
 ```
 
-In this example, there is a 50% chance that the IS-variable `target_character` is set to Poppy, and 50% that it is set to Spike. By creating multiple optional-elements it is possible to create multiple probabilistic events. By creating an empty option-element it is possible to have a `do nothing`-option.
+In this example, there is a 50% chance that the IS-variable `target_character` is set to Poppy, and 50% that it is set to Spike. By creating multiple optional-elements it is possible to create multiple probabilistic events. By creating an empty option-element it is possible to have a `do_nothing`-option.
 
 To differentiate between Effects and Behaviours inside an Optional-element, every element inside an Option starts with `c_` (c as in **c**hoice).  
 
 ## An example script
 This is an example of how a complete template could look like. The Template-element has 2 attributes, an obligatory ID (which has to be unique for the template), and an optional Name (in which you can write down a readable name of the template.  
 ``` xml
-<template id=“id_21” name=“An example template”>
+<template id="id_21" name="An example template">
    <preconditions>
-      <compare value1=“$speech.energy” comparator=“greater_than” value2=“$speech.prev.energy*2” />
-      <indicator startvalue=“1” comparator=“greater_equals” endvalue=“2”>
-         <icompare value1=“$eyebrows” value2=“down” modifier=“+1” />
-         <icompare value1=“$speech.energy” operator=“greater_than” value2=“0.7” modifier=“+1” />
-         <icompare value1=“$arousal” operator=“greater_equals” value2=“0.6” modifier=“+2” />
+      <compare value1="$speech.energy" comparator="greater_than" value2="$speech.prev.energy*2" />
+      <indicator startvalue="1" comparator="greater_equals" endvalue="2">
+         <icompare value1="$eyebrows" value2="down" modifier="+1" />
+         <icompare value1="$speech.energy" operator="greater_than" value2="0.7" modifier="+1" />
+         <icompare value1="$arousal" operator="greater_equals" value2="0.6" modifier="+2" />
       </indicator>
-      <trigger value1=“$agent_intention” value2=“take_turn” />
+      <trigger value1="$agent_intention" value2="take_turn" />
    </preconditions>
 
    <effects>
-      <update name=“agent_speaking_state” value=“speaking” />
-      <update name=“user_state” value=“angry”/>
-      <function name=“notify_modules”>
-        <argument value=“user_state” />
-        <argument value=“$user_state” />
+      <update name="agent_speaking_state" value="speaking" />
+      <update name="user_state" value="angry"/>
+      <function name="notify_modules">
+        <argument value="user_state" />
+        <argument value="$user_state" />
       </function>
    </effects>
 
-   <behaviour class=“poppy.behaviour” quality=“0.6”>
-      <argument name=“response” value=“calm_down” />
-      <argument name=“politeness” value=“$agent_politeness – 0.1” />
+   <behaviour class="poppy.behaviour" quality="0.6">
+      <argument name="response" value="calm_down" />
+      <argument name="politeness" value="$agent_politeness – 0.1" />
    </behaviour>
 </template>
 ```
@@ -224,6 +224,3 @@ In your project:
 * Create a new `TemplateController`, give it the names of the Template-files, and give it the classes that contain your functions.
 * Create an `InformationState` and keep it up-to-date.
 * Every time you want to evaluate the Templates (which could result in executed Behaviour), call the `CheckTemplates(InformationState is)` method of the `TemplateController`.
-
-
-
