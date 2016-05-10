@@ -4,3 +4,4 @@ Flipper is an information state (IS) dialogue manager (DM) developed originally 
 ## Resources
 * [Manual](manual)  
 * [Examples](examples)
+* [Modules](modules)
