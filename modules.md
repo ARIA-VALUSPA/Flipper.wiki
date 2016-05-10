@@ -1,5 +1,5 @@
 #Modules
-Modules are optional extensions to Flipper. The can be found in the [modules branch](https://github.com/ARIA-VALUSPA/Flipper/tree/modules).
+Modules are optional extensions to Flipper. They can be found in the [modules branch](https://github.com/ARIA-VALUSPA/Flipper/tree/modules).
 
 
 ##FlipperMongo
