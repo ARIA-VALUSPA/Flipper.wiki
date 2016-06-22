@@ -40,14 +40,14 @@ When using numbers, it is also possible to use arithmetic operations, namely `+`
 ```
 
 **Value comparison**  
-Of course, only checking if two values are equal is not very flexible. To make more kinds of comparisons, use the `operator` attribute. An example:  
+Of course, only checking if two values are equal is not very flexible. To make more kinds of comparisons, use the `comparator` attribute. An example:  
 
 ``` xml
-<compare value1="$name" operator="smaller_than" value2="value" />
+<compare value1="$name" comparator="smaller_than" value2="value" />
 ```
 
-The following operators are possible:
-* `equals` – checks if the name and the value are equal (the same as specifying no operator)
+The following comparators are possible:
+* `equals` – checks if the name and the value are equal (the same as specifying no comparator)
 * `not_equals` – checks if the name and the value are not equal (also returns FALSE when the two types are not equals)
 * `greater_than` – checks if the name is greater than the value (only works for Integer and Doubles)
 * `greater_equals` – checks if the name is greater or equal to the value (only works for Integer and Doubles)
@@ -59,7 +59,7 @@ The following operators are possible:
 * `not_contains` – checks if the list in the name does not contain the value  (also returns FALSE when the two types are not equals)
 
 **Data types**  
-The two last operators stated check if a list contains a certain value or not. There are three different data types possible in this template: an atomic value (as in every previous example), a record (a dynamic set with a name which contains one or more variables of any type), and a list (a dynamic list of variables of a certain type). A record-element can be checked in the following manner:  
+The two last comparator stated check if a list contains a certain value or not. There are three different data types possible in this template: an atomic value (as in every previous example), a record (a dynamic set with a name which contains one or more variables of any type), and a list (a dynamic list of variables of a certain type). A record-element can be checked in the following manner:  
 
 ``` xml
 <compare value1="$record1.name" value2="value" />
@@ -70,7 +70,7 @@ The elements in a list can be checked in a following manner:
 ``` xml
 <compare value1="$listname._first" value2="value" />
 <compare value1="$listname._last" value2="value" />
-<compare value1="$listname" operator="contains" value2="value" />
+<compare value1="$listname" comperator="contains" value2="value" />
 ```
 
 Of course, these data-types can be nested as well, to create, for example, the following statement (in which `list1` contains records, and each record contains a `list` named `list2`):
@@ -86,17 +86,17 @@ The proof is coded as a number (Integer or Double), and this proof-value is give
 As an example, in the next fragment an indicator is specified which tries to find proof for an angry user (eyebrows down, high energy in the speech, and very important, a high detected arousal):
 
 ``` xml
-<indicator startvalue="1" operator="greater_equals" endvalue="2">
+<indicator startvalue="1" comparator="greater_equals" endvalue="2">
    <icompare value1="$eyebrows" value2="down" modifier="+1" />
-   <icompare value1="$speechenergy" operator="greater_than" value2="0.7" modifier="+1" />
-   <icompare value1="$arousal" operator="greater_equals" value2="0.6" modifier="+2" />
+   <icompare value1="$speechenergy" comparator="greater_than" value2="0.7" modifier="+1" />
+   <icompare value1="$arousal" comparator="greater_equals" value2="0.6" modifier="+2" />
 </indicator>
 ```
 
 Some notes on Indicators:  
 * Compares that are used within an Indicator are called `icompare` (to differentiate them from normal `Compare`s).
 * An `ICompare` contains the same attributes as a normal Compare, plus a modifier-attribute, which specifies how to modify the proof-value.
-* A modifier contains an arithmetic operator (`+`, `–`, `*`, or `/`) and a number.
+* A modifier contains an arithmetic operator (`modifier`) (`+`, `–`, `*`, or `/`) and a number.
 
 **Triggers**  
 Another special precondition is the Trigger. A trigger is exactly the same as a normal precondition (except an indicator), only it starts with `<trigger` instead of `<compare`. The main difference is that a trigger is something the agent waits for before choosing the rule (for example, `AgentIntention=take_turn`). When all other preconditions but the triggers are fulfilled, then the agent is waiting for the right moment to fire the rule. This means it can start preparing the rule, and when the right moment is there it can immediately fire it.  
@@ -180,8 +180,8 @@ This is an example of how a complete template could look like. The Template-elem
       <compare value1="$speech.energy" comparator="greater_than" value2="$speech.prev.energy*2" />
       <indicator startvalue="1" comparator="greater_equals" endvalue="2">
          <icompare value1="$eyebrows" value2="down" modifier="+1" />
-         <icompare value1="$speech.energy" operator="greater_than" value2="0.7" modifier="+1" />
-         <icompare value1="$arousal" operator="greater_equals" value2="0.6" modifier="+2" />
+         <icompare value1="$speech.energy" comparator="greater_than" value2="0.7" modifier="+1" />
+         <icompare value1="$arousal" comparator="greater_equals" value2="0.6" modifier="+2" />
       </indicator>
       <trigger value1="$agent_intention" value2="take_turn" />
    </preconditions>
