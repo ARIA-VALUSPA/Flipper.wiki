@@ -12,4 +12,4 @@ If you plan on using Flipper, we recommend using [FlipperMMDS](https://github.co
 * [Modules](modules)
 
 ## Bugs & Issues
-We might hate Bugs even more than you do. Feel free to use [the build-in issue tracker](https://github.com/ARIA-VALUSPA/Flipper/issues).
+We might hate bugs even more than you do, feel free to use [the build-in issue tracker](https://github.com/ARIA-VALUSPA/Flipper/issues).
