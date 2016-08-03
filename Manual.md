@@ -70,6 +70,7 @@ The elements in a list can be checked in a following manner:
 ``` xml
 <compare value1="$listname._first" value2="value" />
 <compare value1="$listname._last" value2="value" />
+<compare value1="$listname.23" value2="value" />
 <compare value1="$listname" comparator="contains" value2="value" />
 ```
 
